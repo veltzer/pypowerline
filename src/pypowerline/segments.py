@@ -1,4 +1,4 @@
-""" segments.py """
+"""segments.py"""
 
 import os
 import os.path
@@ -13,13 +13,13 @@ if TYPE_CHECKING:
 
 class Segment(ABC):
     def __init__(
-            self,
-            color: Color | None = None,
-            background: Color | None = None,
-            icon: Symbol | None = None,
-            separator: Symbol | None = Symbol.SEPARATOR,
-            *,
-            reverse_sep: bool = True,
+        self,
+        color: Color | None = None,
+        background: Color | None = None,
+        icon: Symbol | None = None,
+        separator: Symbol | None = Symbol.SEPARATOR,
+        *,
+        reverse_sep: bool = True,
     ) -> None:
         self.color = color
         self.background = background
@@ -29,20 +29,20 @@ class Segment(ABC):
 
     @abstractmethod
     def get_text(self) -> str:
-        """ return the text of the segment """
+        """return the text of the segment"""
 
 
 class SegmentCwd(Segment):
     def __init__(
-            self,
-            color: Color | None = None,
-            background: Color | None = None,
-            icon: Symbol | None = Symbol.FOLDER,
-            separator: Symbol | None = Symbol.SEPARATOR_B,
-            *,
-            reverse_sep: bool = True,
-            last_only: bool = False,
-            home_as_tilde: bool = True,
+        self,
+        color: Color | None = None,
+        background: Color | None = None,
+        icon: Symbol | None = Symbol.FOLDER,
+        separator: Symbol | None = Symbol.SEPARATOR_B,
+        *,
+        reverse_sep: bool = True,
+        last_only: bool = False,
+        home_as_tilde: bool = True,
     ) -> None:
         super().__init__(
             color=color,
@@ -58,7 +58,7 @@ class SegmentCwd(Segment):
     def get_text(self) -> str:
         cwd = os.getcwd()
         if self.home_as_tilde and cwd.startswith(self.home_directory):
-            cwd = "~" + cwd[len(self.home_directory):]
+            cwd = "~" + cwd[len(self.home_directory) :]
         if self.last_only:
             return os.path.basename(cwd)
         return cwd

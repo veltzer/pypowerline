@@ -1,4 +1,4 @@
-""" colors.py """
+"""colors.py"""
 
 from enum import Enum
 
